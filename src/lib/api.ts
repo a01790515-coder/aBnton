@@ -19,23 +19,14 @@ function db() {
 // ---------------------------------------------------------------- AUTH
 /**
  * Inicia sesión con Google restringido al dominio del Tec.
- * - `hd` sugiere a Google que solo acepte cuentas @tec.mx (el candado fuerte lo
- *   aplica la restricción de dominio del Workspace + el trigger en la BD).
- * - `prompt: "select_account"` siempre muestra el selector de cuenta.
- * - `max_age: "0"` obliga a Google a RE-AUTENTICAR (pedir contraseña) en cada
- *   inicio de sesión, aunque ya tengas sesión de Google abierta en el equipo.
+ * `hd` sugiere a Google que solo acepte cuentas @tec.mx (el candado fuerte lo
+ * aplica la restricción de dominio del Workspace + el trigger en la BD).
  */
 export async function signInWithGoogle(redirectTo?: string) {
   return db().auth.signInWithOAuth({
     provider: "google",
     options: {
-      queryParams: {
-        hd: TEC_DOMAIN,
-        // "login" obliga a Google a re-pedir credenciales ignorando la sesión
-        // actual; "select_account" muestra el selector. max_age=0 refuerza.
-        prompt: "login select_account",
-        max_age: "0",
-      },
+      queryParams: { hd: TEC_DOMAIN, prompt: "select_account" },
       redirectTo: redirectTo ?? window.location.origin,
     },
   });
