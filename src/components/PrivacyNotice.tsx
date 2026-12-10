@@ -82,21 +82,33 @@ function SpanishBody() {
         como respaldo. Esa foto se usa únicamente para que un administrador valide el viaje; no se
         publica.
       </P>
-      <P h="6. Transferencias">
+      <P h="6. Compromiso de puntualidad y penalizaciones">
+        Al confirmar un viaje adquieres un compromiso con el resto de los participantes. Para
+        proteger la seriedad de la comunidad aplican las siguientes penalizaciones por
+        incumplimiento, que aceptas expresamente al registrarte:
+        <span className="mt-1 block rounded-lg bg-amber-50 px-3 py-2 text-amber-800 ring-1 ring-amber-200">
+          • <b>No presentarte</b> a un viaje confirmado: <b>$100 MXN</b>.<br />
+          • <b>Llegar tarde</b> al punto de encuentro: <b>$50 MXN</b>.
+        </span>
+        Durante la prueba piloto estas penalizaciones <b>no se cobran automáticamente</b>; se
+        registran como adeudo y strikes de reputación que afectan tu prioridad en los
+        emparejamientos. El mecanismo de cobro, en su caso, se informará antes de activarse.
+      </P>
+      <P h="7. Transferencias">
         Usamos proveedores de infraestructura (p. ej. servicios de base de datos y autenticación)
         que procesan datos por cuenta de la Plataforma bajo obligaciones de confidencialidad. No se
         realizan transferencias a terceros para fines distintos a los aquí descritos.
       </P>
-      <P h="7. Tus derechos (ARCO)">
+      <P h="8. Tus derechos (ARCO)">
         Puedes Acceder, Rectificar, Cancelar u Oponerte al tratamiento de tus datos, así como
         revocar tu consentimiento, escribiendo al correo de contacto del proyecto. Puedes eliminar
         tu cuenta desde Configuración.
       </P>
-      <P h="8. Conservación">
+      <P h="9. Conservación">
         Conservamos tus datos mientras mantengas tu cuenta activa y el tiempo necesario para la
         acreditación de horas. Las evidencias pueden conservarse para fines de auditoría del piloto.
       </P>
-      <P h="9. Cambios">
+      <P h="10. Cambios">
         Este aviso puede actualizarse; te notificaremos los cambios relevantes dentro de la
         Plataforma.
       </P>
@@ -135,11 +147,21 @@ function EnglishBody() {
         If the location match is low, a live photo is requested as backup, used only for an admin to
         validate the trip. It is never published.
       </P>
-      <P h="5. Your rights">
+      <P h="6. Punctuality commitment and penalties">
+        Confirming a trip is a commitment to the other participants. The following penalties apply
+        and you accept them upon registering:
+        <span className="mt-1 block rounded-lg bg-amber-50 px-3 py-2 text-amber-800 ring-1 ring-amber-200">
+          • <b>No-show</b> on a confirmed trip: <b>$100 MXN</b>.<br />
+          • <b>Arriving late</b> to the meeting point: <b>$50 MXN</b>.
+        </span>
+        During the pilot these penalties are <b>not charged automatically</b>; they are recorded as
+        a debt and reputation strikes that affect your matching priority.
+      </P>
+      <P h="7. Your rights">
         You may access, rectify, cancel or object to the processing of your data, and withdraw
         consent, by contacting the project. You can delete your account in Settings.
       </P>
-      <P h="6. Changes">
+      <P h="8. Changes">
         This notice may change; we will notify relevant updates inside the Platform.
       </P>
     </>

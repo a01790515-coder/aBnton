@@ -16,6 +16,7 @@ import Impacto from "./pages/Impacto";
 import Config from "./pages/Config";
 import Meta from "./pages/Meta";
 import Admin from "./pages/Admin";
+import Buscar from "./pages/Buscar";
 
 /**
  * Punto de entrada: decide a dónde mandar según el modo y el estado de sesión.
@@ -61,6 +62,7 @@ export default function App() {
       <Route path="/impacto" element={<GuardedRoute><Impacto /></GuardedRoute>} />
       <Route path="/config" element={<GuardedRoute><Config /></GuardedRoute>} />
       <Route path="/meta" element={<GuardedRoute><Meta /></GuardedRoute>} />
+      <Route path="/buscar" element={<GuardedRoute><Buscar /></GuardedRoute>} />
       <Route path="/admin" element={<GuardedRoute><Admin /></GuardedRoute>} />
 
       <Route path="*" element={<Navigate to="/home" replace />} />

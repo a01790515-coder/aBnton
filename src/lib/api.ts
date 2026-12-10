@@ -215,3 +215,51 @@ export async function reviewEvidence(evidenceId: string, approve: boolean) {
   });
   if (error) throw error;
 }
+
+// ------------------------------------------------ HISTORIAL DE COMPAÑEROS
+export interface RidePartnerRow {
+  partner_id: string;
+  rides: number;
+  preference: number;
+  last_ride: string;
+}
+
+/** Lista de personas con las que el usuario se ha subido. */
+export async function loadRidePartners(userId: string): Promise<RidePartnerRow[]> {
+  const { data, error } = await db()
+    .from("ride_partners")
+    .select("partner_id, rides, preference, last_ride")
+    .eq("user_id", userId)
+    .order("rides", { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as RidePartnerRow[];
+}
+
+/** Marca que dos usuarios viajaron juntos (suma a ambos historiales). */
+export async function recordRidePartners(a: string, b: string) {
+  const { error } = await db().rpc("record_ride_partners", { p_a: a, p_b: b });
+  if (error) throw error;
+}
+
+/**
+ * Ajuste manual de preferencia hacia un compañero (+favorito / -bloquear).
+ * Hace upsert: si aún no han viajado juntos, crea la relación con rides=0
+ * (marcar favorito no debe inflar el conteo de viajes).
+ */
+export async function setPartnerPreference(userId: string, partnerId: string, preference: number) {
+  const { error } = await db()
+    .from("ride_partners")
+    .upsert(
+      { user_id: userId, partner_id: partnerId, preference },
+      { onConflict: "user_id,partner_id", ignoreDuplicates: false }
+    );
+  if (error) throw error;
+}
+
+// ------------------------------------------------ PENALIZACIONES (admin)
+export async function applyPenalty(userId: string, tripId: string | null, kind: "no_show" | "late") {
+  const { error } = await db().rpc("apply_penalty", {
+    p_user: userId, p_trip: tripId, p_kind: kind,
+  });
+  if (error) throw error;
+}

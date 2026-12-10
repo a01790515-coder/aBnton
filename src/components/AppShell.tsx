@@ -1,6 +1,6 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import {
-  Car, User, Calendar, Map, GlassWater, Settings, Flag, Shield, Globe, LogOut,
+  Car, User, Calendar, Map, GlassWater, Settings, Flag, Shield, Globe, LogOut, Search,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useApp } from "../store/AppStore";
@@ -53,6 +53,15 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Car size={12} /> {t("driver")}
             </button>
           </div>
+
+          {/* buscar */}
+          <button
+            title={t("search")}
+            onClick={() => nav("/buscar")}
+            className="grid h-7 w-7 place-items-center rounded-full bg-white/15 hover:bg-white/25"
+          >
+            <Search size={15} />
+          </button>
 
           {/* quick language toggle */}
           <button

@@ -150,6 +150,28 @@ export const STR: Dict = {
   simTogether: { es: "Simular: SÍ fueron juntos", en: "Simulate: traveled together" },
   simApart: { es: "Simular: NO fueron juntos", en: "Simulate: did NOT travel together" },
 
+  // buscador y recomendaciones
+  search: { es: "Buscar", en: "Search" },
+  searchPlaceholder: { es: "Buscar por nombre…", en: "Search by name…" },
+  recommended: { es: "Recomendados para ti", en: "Recommended for you" },
+  myPartners: { es: "Con quien me he subido", en: "People I've ridden with" },
+  noPartnersYet: { es: "Aún no tienes compañeros de viaje.", en: "No ride partners yet." },
+  ridesCount: { es: "viajes", en: "rides" },
+  searchOnlyNearby: {
+    es: "Solo puedes contactar a personas con proximidad (≤500 m) o ruta similar (≤5 min).",
+    en: "You can only contact people with proximity (≤500 m) or similar route (≤5 min).",
+  },
+  reasonHistorial: { es: "Ya han viajado juntos", en: "You've ridden together" },
+  reasonCercania: { es: "Muy cerca de ti", en: "Very close to you" },
+  reasonRuta: { es: "En tu ruta", en: "On your route" },
+  reasonMixto: { es: "Buena coincidencia", en: "Good match" },
+  match: { es: "coincidencia", en: "match" },
+  favorite: { es: "Favorito", en: "Favorite" },
+  addFavorite: { es: "Marcar favorito", en: "Add favorite" },
+  removeFavorite: { es: "Quitar favorito", en: "Remove favorite" },
+  favorites: { es: "Favoritos", en: "Favorites" },
+  noResults: { es: "Sin resultados en tu rango.", en: "No results in your range." },
+
   // admin
   adminPanel: { es: "Panel de administrador", en: "Admin panel" },
   pendingRegs: { es: "Registros pendientes", en: "Pending registrations" },
