@@ -31,7 +31,9 @@ export async function signInWithGoogle(redirectTo?: string) {
     options: {
       queryParams: {
         hd: TEC_DOMAIN,
-        prompt: "select_account consent",
+        // "login" obliga a Google a re-pedir credenciales ignorando la sesión
+        // actual; "select_account" muestra el selector. max_age=0 refuerza.
+        prompt: "login select_account",
         max_age: "0",
       },
       redirectTo: redirectTo ?? window.location.origin,
