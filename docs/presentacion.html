@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aventón · Presentación interactiva</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --tec:#0033A0; --tec-dark:#00205C; --accent:#00A6D6;
+    --green:#10B981; --green-dk:#057A55; --amber:#F59E0B;
+    --ink:#0F172A; --slate:#475569; --light:#EEF2F9; --pale:#DCE7FB;
+  }
+  .reveal{font-family:'Inter',system-ui,sans-serif;color:var(--ink);}
+  .reveal h1,.reveal h2,.reveal h3{font-family:'Inter';font-weight:800;color:var(--tec);text-transform:none;letter-spacing:-0.01em;margin:0 0 .3em;}
+  .reveal h1{font-size:2.6em;line-height:1.05;}
+  .reveal h2{font-size:1.7em;}
+  .reveal p,.reveal li{font-size:.72em;line-height:1.4;color:var(--ink);}
+  .reveal .muted{color:var(--slate);}
+  .reveal section{text-align:left;}
+  .reveal .r-stretch{max-height:none;}
+  .accent-bar{width:72px;height:6px;background:var(--accent);border-radius:3px;margin:.1em 0 .6em;}
+
+  /* slide de portada */
+  .cover{background:linear-gradient(135deg,var(--tec),var(--tec-dark));color:#fff;}
+  .cover h1,.cover h2,.cover h3{color:#fff;}
+  .cover .big{font-size:4.2em;font-weight:900;line-height:1;margin-bottom:.1em;}
+  .cover .accent{color:var(--accent);}
+  .cover .lead{font-size:1.0em;max-width:16em;}
+  .cover .tag{color:#9FC9FF;font-size:.65em;margin-top:1.2em;}
+
+  .cards{display:flex;gap:18px;margin-top:.4em;}
+  .card{flex:1;border-radius:16px;padding:18px 16px;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.12);}
+  .card .num{font-size:1.9em;font-weight:900;line-height:1;}
+  .card .lab{font-size:.62em;opacity:.92;margin-top:.4em;font-weight:600;}
+  .c-blue{background:var(--tec);} .c-accent{background:var(--accent);}
+  .c-green{background:var(--green-dk);} .c-amber{background:var(--amber);}
+  .c-ink{background:#1e293b;}
+
+  .idea-box{background:var(--tec);color:#fff;border-radius:18px;padding:26px 30px;font-size:1.25em;font-weight:800;text-align:center;box-shadow:0 10px 30px rgba(0,51,160,.3);}
+  .pill{display:inline-block;background:var(--pale);color:var(--tec);font-weight:700;border-radius:999px;padding:.25em .8em;font-size:.6em;margin:.15em .2em;}
+
+  .steps{list-style:none;margin:0;padding:0;}
+  .steps li{display:flex;align-items:flex-start;gap:14px;margin-bottom:.5em;}
+  .steps .n{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--tec);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85em;}
+  .steps .h{font-weight:800;font-size:.8em;}
+  .steps .d{color:var(--slate);font-size:.72em;}
+
+  table.grid{border-collapse:collapse;width:100%;font-size:.68em;box-shadow:0 6px 20px rgba(0,0,0,.08);border-radius:12px;overflow:hidden;}
+  table.grid th{background:var(--tec);color:#fff;padding:10px;font-weight:700;}
+  table.grid td{padding:9px 10px;text-align:center;border-top:1px solid #e2e8f0;}
+  table.grid tr:nth-child(even) td{background:var(--light);}
+  table.grid td.meta{color:var(--tec);font-weight:800;}
+  table.grid tr.hl td{background:var(--pale)!important;color:var(--tec);font-weight:800;}
+
+  .note{background:var(--light);border-radius:12px;padding:14px 18px;font-weight:700;color:var(--tec);font-size:.72em;}
+  .foot{position:absolute;right:30px;bottom:14px;color:var(--slate);font-size:.5em;}
+
+  /* ---------- Animación de coches ---------- */
+  .road-wrap{position:relative;background:linear-gradient(#cfe0ff,#eef4ff);border-radius:16px;overflow:hidden;height:300px;border:2px solid #dbe6fb;}
+  .campus{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:var(--tec);color:#fff;font-weight:800;border-radius:12px;padding:16px 14px;text-align:center;font-size:.6em;z-index:5;box-shadow:0 6px 16px rgba(0,0,0,.25);}
+  .campus small{display:block;font-weight:600;opacity:.8;font-size:.8em;}
+  .lane{position:absolute;left:0;right:120px;height:2px;background:repeating-linear-gradient(90deg,#9db6e8 0 16px,transparent 16px 32px);opacity:.6;}
+  .car{position:absolute;left:-70px;font-size:26px;white-space:nowrap;display:flex;align-items:center;gap:4px;will-change:transform;}
+  .car .seat{font-size:13px;background:#fff;border-radius:6px;padding:1px 4px;box-shadow:0 1px 3px rgba(0,0,0,.2);font-weight:800;color:var(--tec);}
+  .anim-label{position:absolute;left:14px;top:10px;font-weight:800;font-size:.6em;background:#fff;border-radius:8px;padding:4px 10px;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:6;}
+  .anim-label.after{color:var(--green-dk);}
+  .anim-label.before{color:var(--amber);}
+  .counter-badge{position:absolute;right:14px;bottom:12px;background:#fff;border-radius:10px;padding:6px 12px;font-weight:800;font-size:.6em;box-shadow:0 2px 10px rgba(0,0,0,.15);z-index:6;}
+
+  /* slider interactivo */
+  .sim{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;}
+  .sim .controls{background:var(--light);border-radius:16px;padding:22px;}
+  .sim input[type=range]{width:100%;accent-color:var(--tec);height:6px;}
+  .sim .adopt{font-size:2.4em;font-weight:900;color:var(--tec);line-height:1;}
+  .sim .users{color:var(--slate);font-weight:700;font-size:.8em;}
+  .sim .out{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .sim .metric{border-radius:14px;padding:16px;color:#fff;}
+  .sim .metric .v{font-size:1.5em;font-weight:900;line-height:1;}
+  .sim .metric .k{font-size:.58em;opacity:.92;margin-top:.3em;font-weight:600;}
+
+  .src{font-size:.58em;color:var(--slate);}
+  .src b{color:var(--ink);}
+  .reveal a{color:var(--accent);}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  .chk{list-style:none;padding:0;margin:0;}
+  .chk li{padding-left:1.4em;position:relative;margin-bottom:.45em;}
+  .chk li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900;}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- 1 · PORTADA -->
+<section class="cover" data-background-color="#0033A0">
+  <div style="margin-top:.4em">
+    <div class="big">Aventón</div>
+    <h2 class="accent" style="font-size:1.6em;margin-bottom:.4em">El campus que viaja junto.</h2>
+    <p class="lead">Carpooling exclusivo del Tec que convierte tu camino diario en horas de servicio social.</p>
+    <p style="font-weight:800;font-size:1.0em;margin-top:1em">Menos autos. Menos CO₂. Más comunidad.</p>
+    <p class="tag">Propuesta de prueba piloto · Tecnológico de Monterrey &nbsp;·&nbsp; usa ← → para navegar</p>
+  </div>
+</section>
+
+<!-- 2 · PROBLEMA -->
+<section data-auto-animate>
+  <h2>Cada mañana, el mismo desperdicio</h2>
+  <div class="accent-bar"></div>
+  <div class="cards">
+    <div class="card c-blue"><div class="num">5,800</div><div class="lab">alumnos llegan al mismo campus</div></div>
+    <div class="card c-amber"><div class="num">1 / auto</div><div class="lab">la mayoría viaja solo</div></div>
+    <div class="card c-green"><div class="num">× miles</div><div class="lab">tráfico, gasto y CO₂ cada día</div></div>
+  </div>
+  <p class="note" style="margin-top:1em">Los estudiantes ya hacen el viaje. Solo falta hacerlo juntos — y que ese viaje valga como impacto comunitario.</p>
+  <div class="foot">Aventón · 2</div>
+</section>
+
+<!-- 3 · ANIMACIÓN ANTES (muchos coches) -->
+<section>
+  <h2>Hoy: muchos coches, una persona</h2>
+  <div class="accent-bar"></div>
+  <div class="road-wrap" id="roadBefore">
+    <div class="anim-label before">● SIN Aventón</div>
+    <div class="campus">TEC<small>campus</small></div>
+    <div class="counter-badge"><span id="cntBefore">0</span> autos / hora</div>
+  </div>
+  <p class="muted" style="margin-top:.5em;font-size:.68em">Cada coche entra con <b>1 ocupante</b>. Mucho metal, poca gente — tráfico y emisiones multiplicadas.</p>
+  <div class="foot">Aventón · 3</div>
+</section>
+
+<!-- 4 · ANIMACIÓN DESPUÉS (pocos coches llenos) -->
+<section>
+  <h2>Con Aventón: pocos coches, llenos</h2>
+  <div class="accent-bar"></div>
+  <div class="road-wrap" id="roadAfter">
+    <div class="anim-label after">● CON Aventón</div>
+    <div class="campus">TEC<small>campus</small></div>
+    <div class="counter-badge"><span id="cntAfter">0</span> autos / hora</div>
+  </div>
+  <p class="muted" style="margin-top:.5em;font-size:.68em">1 conductor lleva en promedio <b>2–3 pasajeros</b>. Misma gente llega — con <b>~⅓ de los autos</b>.</p>
+  <div class="foot">Aventón · 4</div>
+</section>
+
+<!-- 5 · LA IDEA -->
+<section>
+  <h2>La idea</h2>
+  <div class="accent-bar"></div>
+  <div class="idea-box">Comparte el camino al Tec y acredita horas de servicio social por hacerlo.</div>
+  <div style="margin-top:.8em">
+    <span class="pill">Exclusivo @tec.mx</span>
+    <span class="pill">Sin dinero: el valor es el impacto</span>
+    <span class="pill">Equilibrio 50/50</span>
+    <span class="pill">Horas y CO₂ medibles</span>
+  </div>
+  <div class="foot">Aventón · 5</div>
+</section>
+
+<!-- 6 · CÓMO FUNCIONA -->
+<section>
+  <h2>Cómo funciona el software</h2>
+  <div class="accent-bar"></div>
+  <ul class="steps">
+    <li><span class="n">1</span><div><div class="h">Acceso</div><div class="d">Entra solo con @tec.mx vía Google. Ningún correo externo pasa.</div></div></li>
+    <li><span class="n">2</span><div><div class="h">Registro</div><div class="d">Licencia, placas, datos del coche y perfil. Un admin lo valida.</div></div></li>
+    <li><span class="n">3</span><div><div class="h">Publica / busca</div><div class="d">Como conductor ofrece ruta; como pasajero pide aventón.</div></div></li>
+    <li><span class="n">4</span><div><div class="h">Match por cercanía</div><div class="d">Solo ves a quien se queda de paso: ≤ 500 m o ≤ 5 min de desvío.</div></div></li>
+    <li><span class="n">5</span><div><div class="h">Coordinan</div><div class="d">Chat con mensajes rápidos; ruta y distancia en el mapa.</div></div></li>
+    <li><span class="n">6</span><div><div class="h">Cierran el viaje</div><div class="d">Foto en vivo + hora → el admin valida → suben horas y CO₂.</div></div></li>
+  </ul>
+  <div class="foot">Aventón · 6</div>
+</section>
+
+<!-- 7 · PROXIMIDAD -->
+<section>
+  <h2>Privacidad por diseño: proximidad</h2>
+  <div class="accent-bar"></div>
+  <p>El mapa y el chat están bloqueados por defecto. Solo se desbloquean si el viaje realmente coincide:</p>
+  <div class="cards" style="margin-top:.3em">
+    <div class="card c-blue"><div class="num">≤ 500 m</div><div class="lab">entre el pasajero y la ruta del conductor</div></div>
+    <div class="card c-accent"><div class="num">≤ 5 min</div><div class="lab">de desvío para recogerlo</div></div>
+  </div>
+  <p class="muted" style="margin-top:.8em;font-size:.68em">Evita contactos irrelevantes y protege la ubicación. Cada match es útil de verdad.</p>
+  <div class="foot">Aventón · 7</div>
+</section>
+
+<!-- 8 · EL VASO -->
+<section>
+  <h2>El motor “El Vaso”: acreditación justa</h2>
+  <div class="accent-bar"></div>
+  <ul style="margin-bottom:.4em">
+    <li><b>Metas de 60, 120 y 180 h</b>, visualizadas como un vaso que se llena.</li>
+    <li><b>Regla 50/50:</b> mitad como pasajero, mitad como conductor. El excedente queda pendiente.</li>
+    <li>Más pasajeros por viaje = más crédito (matriz de bonificación):</li>
+  </ul>
+  <table class="grid">
+    <tr><th>Meta</th><th>1 pax</th><th>2 pax</th><th>3 pax</th><th>4 pax</th></tr>
+    <tr><td class="meta">60 h</td><td>30</td><td>60</td><td>60</td><td>90</td></tr>
+    <tr><td class="meta">120 h</td><td>60</td><td>90</td><td>120</td><td>180</td></tr>
+    <tr><td class="meta">180 h</td><td>90</td><td>120</td><td>180</td><td>180</td></tr>
+  </table>
+  <div class="foot">Aventón · 8</div>
+</section>
+
+<!-- 9 · EVIDENCIA + ARQUITECTURA -->
+<section>
+  <h2>Confianza y construcción</h2>
+  <div class="accent-bar"></div>
+  <div class="two">
+    <div>
+      <h3 style="font-size:1.0em">Evidencia verificada</h3>
+      <ul class="chk">
+        <li>Hora de recogida + foto en vivo (sin galería).</li>
+        <li>Participantes con credencial visible.</li>
+        <li>El admin valida antes de acreditar.</li>
+        <li>Hoja de ruta: visión por computadora para caras/credenciales.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size:1.0em">Cómo está hecho</h3>
+      <ul class="chk">
+        <li>App web/móvil (React), sin instalar.</li>
+        <li>Base segura (Supabase) + login Google @tec.mx.</li>
+        <li>Mapa OpenStreetMap con rutas en vivo.</li>
+        <li>Infraestructura del piloto ≈ costo cero.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">Aventón · 9</div>
+</section>
+
+<!-- 10 · METODOLOGÍA (datos reales vs estimados) -->
+<section>
+  <h2>Metodología: qué es dato real y qué es estimado</h2>
+  <div class="accent-bar"></div>
+  <div class="two">
+    <div>
+      <h3 style="font-size:.95em;color:var(--green-dk)">Datos reales (con fuente)</h3>
+      <p class="src"><b>Gasolina Magna ≈ $24.00/L</b> — precio topado nacional, CRE / Profeco (2024–2025).</p>
+      <p class="src"><b>CO₂ de gasolina ≈ 2.31 kg/L</b> y vehículo típico ≈ <b>0.21 kg CO₂/km</b> — derivado de EPA (8,887 g CO₂/galón; ~411 g/milla).</p>
+      <p class="src"><b>1 árbol absorbe ≈ 21 kg CO₂/año</b> — referencia estándar de reforestación.</p>
+    </div>
+    <div>
+      <h3 style="font-size:.95em;color:var(--amber)">Estimados / supuestos</h3>
+      <p class="src"><b>5,800 alumnos</b> — tamaño de campus (ajustable al dato oficial).</p>
+      <p class="src"><b>11 km</b> por trayecto · <b>2 trayectos/día</b> · <b>180 días</b> · asistencia <b>85%</b>.</p>
+      <p class="src"><b>1 conductor + 2 pasajeros</b> por viaje; solo <b>60%</b> de pasajeros tenía auto propio (autos realmente retirados).</p>
+      <p class="src"><b>10 min/día</b> ahorrados por menos tráfico y parqueo · tiempo valorado a <b>$50/h</b>.</p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:.6em;font-size:.62em">El ahorro de dinero se mide como los kilómetros que el sistema deja de recorrer × $2.0/km (neto), no el gasto total de cada persona. Modelo conservador y auditable.</p>
+  <div class="foot">Aventón · 10</div>
+</section>
+
+<!-- 11 · IMPACTO INTERACTIVO (slider) -->
+<section>
+  <h2>Impacto anual · ajusta la adopción</h2>
+  <div class="accent-bar"></div>
+  <div class="sim">
+    <div class="controls">
+      <div class="adopt"><span id="pct">50</span>%</div>
+      <div class="users"><span id="users">2,900</span> estudiantes usando Aventón</div>
+      <input id="slider" type="range" min="10" max="100" step="5" value="50" />
+      <p class="src" style="margin-top:.6em">Arrastra para ver el impacto desde el arranque hasta todo el campus.</p>
+    </div>
+    <div class="out">
+      <div class="metric c-green"><div class="v" id="mMoney">$7.8M</div><div class="k">ahorrados en gasolina / año</div></div>
+      <div class="metric c-blue"><div class="v" id="mCo2">820 t</div><div class="k">CO₂ evitado / año</div></div>
+      <div class="metric c-accent"><div class="v" id="mHours">73,950</div><div class="k">horas de vida recuperadas / año</div></div>
+      <div class="metric c-amber"><div class="v" id="mCars">1,160</div><div class="k">autos menos al campus</div></div>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:.6em;font-size:.62em">Equivale a plantar <b id="mTrees">39,046</b> árboles al año.</p>
+  <div class="foot">Aventón · 11</div>
+</section>
+
+<!-- 12 · ESCENARIOS -->
+<section>
+  <h2>Cuánto crece con la adopción</h2>
+  <div class="accent-bar"></div>
+  <table class="grid">
+    <tr><th>Adopción</th><th>Usuarios</th><th>Ahorro gasolina/año</th><th>CO₂ evitado/año</th><th>Horas de vida/año</th></tr>
+    <tr><td class="meta">30% conservador</td><td>1,740</td><td>$4.69M</td><td>492 t</td><td>44,370</td></tr>
+    <tr class="hl"><td class="meta">50% realista</td><td>2,900</td><td>$7.81M</td><td>820 t</td><td>73,950</td></tr>
+    <tr><td class="meta">70% ambicioso</td><td>4,060</td><td>$10.93M</td><td>1,148 t</td><td>103,530</td></tr>
+    <tr><td class="meta">100% todo el campus</td><td>5,800</td><td>$15.62M</td><td>1,640 t</td><td>147,900</td></tr>
+  </table>
+  <p class="note" style="margin-top:.7em">Techo del campus: <b>$15.6M</b> y <b>1,640 toneladas de CO₂</b> evitadas al año.</p>
+  <div class="foot">Aventón · 12</div>
+</section>
+
+<!-- 13 · CALIDAD DE VIDA -->
+<section>
+  <h2>Más que números: calidad de vida</h2>
+  <div class="accent-bar"></div>
+  <ul class="chk" style="font-size:1.05em">
+    <li>Recupera <b>~10 min cada día</b> — para dormir, estudiar o descansar.</li>
+    <li>Ahorra <b>~$6,700 al año</b> en gasolina si deja el auto.</li>
+    <li>Llega menos estresado: sin buscar parqueo ni pelear el tráfico solo.</li>
+    <li>Conoce gente de su propia comunidad — red y pertenencia.</li>
+    <li>Cumple su servicio social sin trámites extra: el camino ya cuenta.</li>
+  </ul>
+  <div class="foot">Aventón · 13</div>
+</section>
+
+<!-- 14 · PILOTO -->
+<section>
+  <h2>La prueba piloto</h2>
+  <div class="accent-bar"></div>
+  <ul class="chk">
+    <li><b>Qué pedimos:</b> aval de Servicio Social y difusión a un grupo inicial.</li>
+    <li><b>Qué medimos:</b> adopción, calidad de los matches, horas acreditadas, CO₂.</li>
+    <li><b>Costo:</b> infraestructura cercana a cero durante el piloto.</li>
+    <li><b>Riesgo:</b> controlado — comunidad cerrada @tec.mx y validación por admin.</li>
+    <li><b>Resultado:</b> evidencia real para decidir el despliegue a todo el campus.</li>
+  </ul>
+  <div class="foot">Aventón · 14</div>
+</section>
+
+<!-- 15 · CIERRE -->
+<section class="cover" data-background-color="#0033A0">
+  <div style="margin-top:1em">
+    <h1 style="font-size:2.8em">El campus ya hace el viaje.</h1>
+    <h1 class="accent" style="font-size:2.8em;margin-top:0">Hagámoslo juntos — y que cuente.</h1>
+    <p class="lead" style="max-width:24em;margin-top:1em">Hasta <b>1,640 toneladas de CO₂</b> y <b>$15.6M</b> al año de potencial para el Tec.</p>
+    <p class="tag">Aventón · Carpooling con impacto · Tecnológico de Monterrey</p>
+  </div>
+</section>
+
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+Reveal.initialize({
+  hash:true, transition:'slide', backgroundTransition:'fade',
+  width:1280, height:720, margin:0.06, controls:true, progress:true, center:false,
+});
+
+/* ---------------- Modelo de impacto (mismos supuestos que build_pptx.py) --------------- */
+const ALUMNOS=5800, DIAS=180, ASIST=0.85, KM=11, TRAY=2, CO2KM=0.21;
+const GAS=24, REND=12, COSTOKM=GAS/REND, MINDIA=10, VALORH=50, PAX=2, FRAC=0.60;
+const kmUsuario = KM*TRAY*DIAS*ASIST;
+function esc(tasa){
+  const u=ALUMNOS*tasa, grupos=u/(1+PAX), pax=grupos*PAX, ret=pax*FRAC;
+  const kmEv=ret*kmUsuario, co2=kmEv*CO2KM, dinero=kmEv*COSTOKM;
+  const horas=u*MINDIA*DIAS*ASIST/60, arb=co2/21;
+  return {u, ret, co2t:co2/1000, dinero, horas, arb};
+}
+const nf=new Intl.NumberFormat('es-MX');
+function money(x){ return x>=1e6 ? '$'+(x/1e6).toFixed(2)+'M' : '$'+nf.format(Math.round(x)); }
+
+const slider=document.getElementById('slider');
+function updateSim(){
+  const tasa=slider.value/100, e=esc(tasa);
+  document.getElementById('pct').textContent=slider.value;
+  document.getElementById('users').textContent=nf.format(Math.round(e.u));
+  document.getElementById('mMoney').textContent=money(e.dinero);
+  document.getElementById('mCo2').textContent=nf.format(Math.round(e.co2t))+' t';
+  document.getElementById('mHours').textContent=nf.format(Math.round(e.horas));
+  document.getElementById('mCars').textContent=nf.format(Math.round(e.ret));
+  document.getElementById('mTrees').textContent=nf.format(Math.round(e.arb));
+}
+if(slider){ slider.addEventListener('input',updateSim); updateSim(); }
+
+/* ---------------- Animaciones de coches ---------------- */
+function makeCar(container, occupants){
+  const lane = 20 + Math.random()* (container.clientHeight-70);
+  const car = document.createElement('div');
+  car.className='car';
+  const seats = '🧑'.repeat(occupants);
+  car.innerHTML = `🚗 <span class="seat">${occupants}</span>`;
+  car.title = occupants+' ocupante(s)';
+  car.style.top = lane+'px';
+  const dur = 3.5 + Math.random()*1.5;
+  container.appendChild(car);
+  const endX = container.clientWidth - 90;
+  car.animate(
+    [{transform:'translateX(0)'},{transform:`translateX(${endX}px)`}],
+    {duration:dur*1000, easing:'linear'}
+  ).onfinish = ()=> car.remove();
+}
+function drawLanes(container){
+  for(let i=0;i<4;i++){
+    const l=document.createElement('div'); l.className='lane';
+    l.style.top=(55+i*55)+'px'; container.appendChild(l);
+  }
+}
+let beforeN=0, afterN=0, timers=[];
+function startAnims(){
+  stopAnims();
+  const rb=document.getElementById('roadBefore');
+  const ra=document.getElementById('roadAfter');
+  [rb,ra].forEach(r=>{ if(r) drawLanes(r); });
+  if(rb){ // muchos coches, 1 ocupante
+    const t=setInterval(()=>{ makeCar(rb,1); beforeN+=3;
+      document.getElementById('cntBefore').textContent=nf.format(beforeN); }, 450);
+    timers.push(t);
+  }
+  if(ra){ // pocos coches, 2-3 ocupantes
+    const t=setInterval(()=>{ makeCar(ra, 2+Math.floor(Math.random()*2)); afterN+=1;
+      document.getElementById('cntAfter').textContent=nf.format(afterN); }, 1300);
+    timers.push(t);
+  }
+}
+function stopAnims(){
+  timers.forEach(clearInterval); timers=[];
+  ['roadBefore','roadAfter'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){ el.querySelectorAll('.car,.lane').forEach(n=>n.remove()); }
+  });
+  beforeN=0; afterN=0;
+}
+// activar animaciones solo cuando se entra a esas diapositivas
+Reveal.on('slidechanged', e=>{
+  const idx = e.indexh;
+  // slides 3 y 4 (0-based: 2 y 3) tienen las animaciones
+  if(idx===2 || idx===3){ startAnims(); } else { stopAnims(); }
+});
+Reveal.on('ready', e=>{ if(e.indexh===2||e.indexh===3) startAnims(); });
+</script>
+</body>
+</html>
